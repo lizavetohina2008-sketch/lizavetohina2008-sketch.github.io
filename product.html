@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Платье Одри — VintageStyle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><a href="index.html" class="logo">VintageStyle</a>
+    <nav><ul class="nav-links"><li><a href="index.html">Главная</a></li><li><a href="catalog.html" class="active">Каталог</a></li><li><a href="blog.html">Блог</a></li><li><a href="contacts.html">Контакты</a></li></ul></nav>
+    <div class="cart-trigger">🛒 <span id="cart-count">0</span></div></header>
+
+    <main class="container">
+        <div style="display:flex; gap:50px; flex-wrap:wrap; align-items:start;">
+            <div style="flex:1; min-width:300px;"><img src="платье.jpg" style="width:100%; border-radius:10px;"></div>
+            <div style="flex:1; min-width:300px;">
+                <p style="color:var(--accent); text-align:left;">Эпоха: 50-е годы</p>
+                <h1 style="text-align:left; font-size:2.5rem;">Платье Одри</h1>
+                <p style="font-size:1.5rem; text-align:left; margin-bottom:20px;">15 000 ₽</p>
+                <p>Классический силуэт New Look, чистый шелк. Оригинал 1954 года. Это платье было найдено в Париже и бережно восстановлено нашими мастерами.</p><br>
+                <button class="btn add-btn" data-id="1" style="width:100%">Добавить в корзину</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-sidebar">
+        <span class="close-cart">&times;</span>
+        <h2>Ваша корзина</h2>
+        <div id="cart-items-list" style="flex:1; margin:20px 0; overflow-y:auto;"></div>
+        <div style="border-top:1px solid #ddd; padding-top:20px;">
+            <h3>Итого: <span id="cart-total">0</span> ₽</h3><br>
+            <button class="btn" style="width:100%" onclick="openCheckout()">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="this.parentElement.parentElement.style.display='none'">&times;</span>
+            <h2>Оформление</h2><br>
+            <form class="checkout-form" onsubmit="handleOrder(event)">
+                <input type="text" placeholder="Имя" required>
+                <input type="tel" placeholder="Телефон" required>
+                <input type="text" placeholder="Адрес доставки" required>
+                <select required>
+                    <option value="">Способ оплаты</option>
+                    <option>Картой онлайн</option>
+                    <option>При получении</option>
+                </select>
+                <button type="submit" class="btn" style="width:100%">Подтвердить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cart-sidebar"><span class="close-cart">&times;</span><h2>Корзина</h2><div id="cart-items-list"></div><button class="btn" style="width:100%" onclick="openCheckout()">Оформить</button></div>
+    <div id="checkout-modal" class="modal"><div class="modal-content"><span class="close-modal" onclick="this.parentElement.parentElement.style.display='none'">&times;</span><h2>Оформление</h2><br><form class="checkout-form" onsubmit="handleOrder(event)"><input type="text" placeholder="Имя" required><button type="submit" class="btn" style="width:100%">Заказать</button></form></div></div>
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>VintageStyle</h3>
+                <p>Мы находим сокровища прошлого и дарим им новую жизнь. Каждая вещь уникальна.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Навигация</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Связь</h3>
+                <ul>
+                    <li><a href="https://t.me/GirlsRevival" target="_blank" style="color:#0088cc">Наш Telegram</a></li>
+                    <li>Email: info@vintagestyle.ru</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span class="current-year"></span> VintageStyle. Ветохина Елизавета</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

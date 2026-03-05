@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как 50-е изменили мир — VintageStyle</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-content { max-width: 750px; margin: 0 auto; line-height: 2; font-size: 1.1rem; }
+        .article-content h1 { font-size: 2.2rem; margin-bottom: 10px; text-align: left; }
+        .article-date { color: var(--accent); font-family: 'Cinzel', serif; display: block; margin-bottom: 25px; }
+        .article-content img { width: 100%; border-radius: 10px; margin: 25px 0; }
+        .article-content p { margin-bottom: 20px; text-align: justify; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-weight: 600; margin-top: 30px; }
+        .back-link:hover { gap: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">VintageStyle</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="blog.html" class="active">Блог</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="cart-trigger">🛒 <span id="cart-count">0</span></div>
+    </header>
+
+    <main class="container">
+        <article class="article-content">
+            <span class="article-date">15 Марта 2026</span>
+            <h1>Как 50-е изменили мир</h1>
+            <img src="50s-fashion.jpg" alt="Мода 50-х годов" onerror="this.src='https://via.placeholder.com/800x400?text=New+Look+1950s'">
+            
+            <p>После Второй мировой войны мир жаждал перемен. Люди устали от аскетизма и униформы — им хотелось красоты, роскоши и женственности. Именно в этот момент на модную сцену вышел <strong>Кристиан Диор</strong>.</p>
+            
+            <p>В 1947 году он представил коллекцию, которую журналисты мгновенно окрестили <strong>"New Look"</strong> ("Новый образ"). Пышные юбки до середины икры, подчеркнутая талия, мягкие линии плеч — это была революция, которая вернула женщине право быть изящной.</p>
+            
+            <blockquote style="border-left: 4px solid var(--accent); padding-left: 20px; margin: 30px 0; font-style: italic; color: #555;">
+                "Я хотел, чтобы мои платья были подобны архитектуре: они должны моделировать силуэт женщины, подчеркивая её изящество."
+            </blockquote>
+            
+            <p>Стиль 50-х — это не только Диор. Это элегантные костюмы Шанель, платья в горошек, перчатки до локтя и безупречные шляпки. Это эпоха, когда каждая деталь имела значение.</p>
+            
+            <p>В нашей коллекции вы найдёте подлинные вещи тех лет: платья из натурального шёлка, винтажные аксессуары и предметы гардероба, которые бережно восстановлены в нашей мастерской. Каждая из них хранит дух того времени — романтичного, утончённого и бесконечно вдохновляющего.</p>
+            
+            <p><strong>Интересный факт:</strong> на одно платье New Look уходило до 20 метров ткани — настоящий вызов послевоенной экономии, который, тем не менее, покорил весь мир.</p>
+            
+            <a href="blog.html" class="back-link">← Назад в блог</a>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-bottom" style="text-align:center; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); margin-top:40px;">
+            <p>© <span class="current-year"></span> VintageStyle. Ветохина Елизавета</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

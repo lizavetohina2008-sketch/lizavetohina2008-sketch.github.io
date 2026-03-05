@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VintageStyle — Искусство носить историю</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(135deg, rgba(166,58,58,0.08) 0%, rgba(253,245,230,0) 100%);
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 35px;
+            text-align: center;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: #822d2d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(166,58,58,0.3);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 14px 32px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .about {
+            padding: 60px 5%;
+            background: white;
+            text-align: center;
+        }
+        .about h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--text);
+        }
+        .about p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.05rem;
+        }
+        .restoration {
+            padding: 60px 5%;
+            text-align: center;
+        }
+        .restoration h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        .restoration > p {
+            color: #666;
+            margin-bottom: 35px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .restoration-images {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .restoration-images img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            object-fit: cover;
+        }
+        .image-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .image-wrapper {
+            text-align: center;
+        }
+        .features {
+            padding: 60px 5%;
+            background: white;
+        }
+        .features h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--text);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--bg);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .cta {
+            padding: 70px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent) 0%, #822d2d 100%);
+            color: white;
+        }
+        .cta h2 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 20px;
+        }
+        .cta p {
+            max-width: 550px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        .cta .btn-primary {
+            background: white;
+            color: var(--accent);
+        }
+        .cta .btn-primary:hover {
+            background: var(--bg);
+            transform: translateY(-2px);
+        }
+        @media (max-width: 768px) {
+            .hero { padding: 50px 15px 40px; }
+            .about, .restoration, .features { padding: 40px 5%; }
+            .restoration-images { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">VintageStyle</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="cart-trigger" aria-label="Открыть корзину">
+            🛒 <span id="cart-count">0</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Искусство носить историю</h1>
+            <p>Эксклюзивная коллекция винтажных вещей 50–70-х годов, бережно восстановленных с любовью к деталям</p>
+            <div class="hero-btns">
+                <a href="catalog.html" class="btn-primary">🛍️ В каталог</a>
+                <a href="#about" class="btn-secondary">Узнать больше</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>О нашей мастерской</h2>
+            <p>
+                Мы находим сокровища прошлого на блошиных рынках Европы и дарим им новую жизнь. 
+                Каждая вещь проходит ручную реставрацию: чистку, восстановление фурнитуры, замену 
+                изношенных элементов на аутентичные аналоги. Мы верим, что винтаж — это не просто 
+                одежда, это история, которую можно носить.
+            </p>
+        </section>
+
+        <section class="restoration">
+            <h2>Магия восстановления</h2>
+            <p>Результат нашей работы — до и после реставрации</p>
+            
+            <div class="restoration-images">
+                <div class="image-wrapper">
+                    <div class="image-label">До реставрации</div>
+                    <img src="доб.jpg" alt="До реставрации" onerror="this.src='https://via.placeholder.com/400x500/e0d5c7/3D3126?text=До'">
+                </div>
+                <div class="image-wrapper">
+                    <div class="image-label">После реставрации</div>
+                    <img src="после.jpg" alt="После реставрации" onerror="this.src='https://via.placeholder.com/400x500/FDF5E6/A63A3A?text=После'">
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">✨</span>
+                    <h3>Аутентичность</h3>
+                    <p>Только оригинальные вещи 50–70-х годов с подтверждённой историей</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🧵</span>
+                    <h3>Ручная работа</h3>
+                    <p>Каждая деталь восстанавливается вручную в нашей мастерской</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📦</span>
+                    <h3>Бережная доставка</h3>
+                    <p>Упаковываем как подарок: в крафтовую бумагу с винтажной лентой</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Готовы найти свою историю?</h2>
+            <p>Подпишитесь на наш Telegram, чтобы первыми узнавать о новых поступлениях</p>
+            <a href="https://t.me/GirlsRevival" target="_blank" class="btn-primary">
+                ✈️ Наш Telegram-канал
+            </a>
+        </section>
+    </main>
+
+    <aside id="cart-sidebar">
+        <span class="close-cart" aria-label="Закрыть">&times;</span>
+        <h2>Ваша корзина</h2>
+        <div id="cart-items-list" style="flex:1; margin:20px 0; overflow-y:auto;"></div>
+        <div style="border-top:1px solid #ddd; padding-top:20px;">
+            <h3>Итого: <span id="cart-total">0</span> ₽</h3>
+            <button class="btn-primary" style="width:100%; margin-top:15px;" onclick="openCheckout()">
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <div id="description-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" aria-label="Закрыть">&times;</span>
+            <div class="product-details"></div>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" aria-label="Закрыть">&times;</span>
+            <h2>Оформление заказа</h2>
+            <form class="checkout-form" style="margin-top:25px;" onsubmit="handleOrder(event)">
+                <input type="text" placeholder="Ваше имя *" required 
+                       style="width:100%; padding:12px 15px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <input type="tel" placeholder="Телефон *" required pattern="^[\d\s\+\-\(\)]{10,}$"
+                       style="width:100%; padding:12px 15px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <input type="email" placeholder="Email *" required
+                       style="width:100%; padding:12px 15px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <input type="text" placeholder="Адрес доставки *" required
+                       style="width:100%; padding:12px 15px; margin-bottom:20px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <select required style="width:100%; padding:12px 15px; margin-bottom:25px; border:1px solid #ddd; border-radius:4px; font-family:inherit; background:white;">
+                    <option value="">Способ оплаты *</option>
+                    <option>💳 Картой онлайн</option>
+                    <option>📦 При получении</option>
+                </select>
+                <button type="submit" class="btn-primary" style="width:100%;">
+                    ✓ Подтвердить заказ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:30px; text-align:left;">
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">VintageStyle</h3>
+                <p style="opacity:0.85; line-height:1.7;">
+                    Мы находим сокровища прошлого и дарим им новую жизнь. 
+                    Каждая вещь уникальна и хранит дух своей эпохи.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">Навигация</h3>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="margin-bottom:8px;"><a href="index.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Главная</a></li>
+                    <li style="margin-bottom:8px;"><a href="catalog.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Каталог</a></li>
+                    <li style="margin-bottom:8px;"><a href="blog.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Блог</a></li>
+                    <li><a href="contacts.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">Связь</h3>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="margin-bottom:10px;">
+                        <a href="https://t.me/GirlsRevival" target="_blank" style="color:#6eb4e6; text-decoration:none; display:flex; align-items:center; gap:8px;">
+                            ✈️ Наш Telegram
+                        </a>
+                    </li>
+                    <li style="opacity:0.85;">✉️ info@vintagestyle.ru</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" style="text-align:center; border-top:1px solid rgba(255,255,255,0.15); padding-top:25px; margin-top:30px; opacity:0.7; font-size:0.9rem;">
+            <p>© <span class="current-year"></span> VintageStyle. Ветохина Елизавета</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" aria-label="Наверх" style="display:none; position:fixed; bottom:25px; right:25px; width:50px; height:50px; border-radius:50%; background:var(--accent); color:white; border:none; font-size:20px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.25); transition:0.3s; z-index:999;">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — VintageStyle</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contacts-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            align-self: start;
+        }
+        .contact-info h2 {
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: var(--text);
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+        }
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .contact-icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+            color: var(--accent);
+        }
+        .contact-text {
+            text-align: left;
+        }
+        .contact-text strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .contact-text a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .contact-text a:hover {
+            color: #822d2d;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--bg);
+            color: var(--accent);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+        .social-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(166,58,58,0.3);
+        }
+        .social-btn.telegram:hover { background: #0088cc; color: white; }
+        .social-btn.whatsapp:hover { background: #25D366; color: white; }
+        .social-btn.vk:hover { background: #0077FF; color: white; }
+
+        .contact-form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .contact-form-card h2 {
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: var(--text);
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .form-group label .required {
+            color: var(--accent);
+            margin-left: 3px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0d5c7;
+            border-radius: 6px;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: var(--bg);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(166,58,58,0.15);
+        }
+        .form-control:invalid:not(:placeholder-shown) {
+            border-color: #e74c3c;
+        }
+        .form-control:valid:not(:placeholder-shown) {
+            border-color: #27ae60;
+        }
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 25px;
+            background: linear-gradient(135deg, var(--accent) 0%, #822d2d 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(166,58,58,0.4);
+        }
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-submit:disabled::before {
+            display: none;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+        }
+        .form-group.error .error-message {
+            display: block;
+        }
+        .form-group.error .form-control {
+            border-color: #e74c3c !important;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 6px;
+            border: 1px solid #c3e6cb;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .map-placeholder {
+            margin-top: 30px;
+            background: #f0e9e1;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .contacts-wrapper { grid-template-columns: 1fr; }
+            .contact-info, .contact-form-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">VintageStyle</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="blog.html">Блог</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="cart-trigger" aria-label="Открыть корзину">
+            🛒 <span id="cart-count">0</span>
+        </a>
+    </header>
+
+    <main class="container">
+        <h1 style="text-align:center; margin:30px 0 40px;">Свяжитесь с нами</h1>
+        
+        <div class="contacts-wrapper">
+            <div class="contact-info">
+                <h2>📍 Как нас найти</h2>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">🏠</span>
+                    <div class="contact-text">
+                        <strong>Адрес</strong>
+                        Москва, ул. Ретро, д. 10<br>
+                        <small style="color:#777;">Работаем по предварительной записи</small>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <div class="contact-text">
+                        <strong>Телефон</strong>
+                        <a href="tel:+79991234567">+7 (999) 123-45-67</a><br>
+                        <small style="color:#777;">Ежедневно 11:00–20:00</small>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <div class="contact-text">
+                        <strong>Email</strong>
+                        <a href="mailto:info@vintagestyle.ru">info@vintagestyle.ru</a><br>
+                        <small style="color:#777;">Отвечаем в течение 24 часов</small>
+                    </div>
+                </div>
+
+                <div class="contact-item" style="border-bottom:none; padding-bottom:0; margin-bottom:10px;">
+                    <span class="contact-icon">💬</span>
+                    <div class="contact-text">
+                        <strong>Мы в соцсетях</strong>
+                        <div class="social-links">
+                            <a href="https://t.me/GirlsRevival" target="_blank" class="social-btn telegram" aria-label="Telegram">✈️</a>
+                            <a href="#" class="social-btn whatsapp" aria-label="WhatsApp">💬</a>
+                            <a href="#" class="social-btn vk" aria-label="ВКонтакте">VK</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-placeholder">
+                    🗺️ Карта будет доступна скоро<br>
+                    <small>Пока вы можете найти нас по адресу выше</small>
+                </div>
+            </div>
+
+            <div class="contact-form-card">
+                <h2>✍️ Напишите нам</h2>
+                
+                <div id="form-success" class="success-message">
+                    ✓ Спасибо! Ваше сообщение отправлено.<br>
+                    <small>Мы ответим в ближайшее время.</small>
+                </div>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Ваше имя <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" class="form-control" 
+                               placeholder="Елизавета" required minlength="2">
+                        <div class="error-message">Пожалуйста, введите имя (мин. 2 символа)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" class="form-control" 
+                               placeholder="your@email.ru" required>
+                        <div class="error-message">Пожалуйста, введите корректный email</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" 
+                               placeholder="+7 (___) ___-__-__" pattern="^[\d\s\+\-\(\)]{10,}$">
+                        <small style="color:#777; display:block; margin-top:5px;">Для связи (необязательно)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Тема</label>
+                        <select id="subject" name="subject" class="form-control">
+                            <option value="">Выберите тему</option>
+                            <option>Вопрос о товаре</option>
+                            <option>Реставрация вещи</option>
+                            <option>Сотрудничество</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Сообщение <span class="required">*</span></label>
+                        <textarea id="message" name="message" class="form-control" 
+                                  placeholder="Расскажите, чем мы можем помочь..." required minlength="10"></textarea>
+                        <div class="error-message">Сообщение должно содержать минимум 10 символов</div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        ✉️ Отправить сообщение
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <aside id="cart-sidebar">
+        <span class="close-cart" aria-label="Закрыть">&times;</span>
+        <h2>Ваша корзина</h2>
+        <div id="cart-items-list" style="flex:1; margin:20px 0; overflow-y:auto;"></div>
+        <div style="border-top:1px solid #ddd; padding-top:20px;">
+            <h3>Итого: <span id="cart-total">0</span> ₽</h3>
+            <button class="btn-primary" style="width:100%; margin-top:15px;" onclick="openCheckout()">
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <div id="description-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" aria-label="Закрыть">&times;</span>
+            <div class="product-details"></div>
+        </div>
+    </div>
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" aria-label="Закрыть">&times;</span>
+            <h2>Оформление заказа</h2>
+            <form class="checkout-form" style="margin-top:25px;" onsubmit="handleOrder(event)">
+                <input type="text" placeholder="Ваше имя *" required 
+                       style="width:100%; padding:12px 15px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <input type="tel" placeholder="Телефон *" required
+                       style="width:100%; padding:12px 15px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <input type="email" placeholder="Email *" required
+                       style="width:100%; padding:12px 15px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <input type="text" placeholder="Адрес доставки *" required
+                       style="width:100%; padding:12px 15px; margin-bottom:20px; border:1px solid #ddd; border-radius:4px; font-family:inherit;">
+                <select required style="width:100%; padding:12px 15px; margin-bottom:25px; border:1px solid #ddd; border-radius:4px; font-family:inherit; background:white;">
+                    <option value="">Способ оплаты *</option>
+                    <option>💳 Картой онлайн</option>
+                    <option>📦 При получении</option>
+                </select>
+                <button type="submit" class="btn-primary" style="width:100%;">✓ Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:30px; text-align:left;">
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">VintageStyle</h3>
+                <p style="opacity:0.85; line-height:1.7;">
+                    Мы находим сокровища прошлого и дарим им новую жизнь. 
+                    Каждая вещь уникальна и хранит дух своей эпохи.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">Навигация</h3>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="margin-bottom:8px;"><a href="index.html" style="color:inherit; opacity:0.85; text-decoration:none;">→ Главная</a></li>
+                    <li style="margin-bottom:8px;"><a href="catalog.html" style="color:inherit; opacity:0.85; text-decoration:none;">→ Каталог</a></li>
+                    <li style="margin-bottom:8px;"><a href="blog.html" style="color:inherit; opacity:0.85; text-decoration:none;">→ Блог</a></li>
+                    <li><a href="contacts.html" style="color:inherit; opacity:0.85; text-decoration:none;">→ Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">Связь</h3>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="margin-bottom:10px;">
+                        <a href="https://t.me/GirlsRevival" target="_blank" style="color:#6eb4e6; text-decoration:none;">✈️ Наш Telegram</a>
+                    </li>
+                    <li style="opacity:0.85;">✉️ info@vintagestyle.ru</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" style="text-align:center; border-top:1px solid rgba(255,255,255,0.15); padding-top:25px; margin-top:30px; opacity:0.7; font-size:0.9rem;">
+            <p>© <span class="current-year"></span> VintageStyle. Ветохина Елизавета</p>
+        </div>
+    </footer>
+
+
+    <button id="backToTop" aria-label="Наверх" style="display:none; position:fixed; bottom:25px; right:25px; width:50px; height:50px; border-radius:50%; background:var(--accent); color:white; border:none; font-size:20px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.25); transition:0.3s; z-index:999;">↑</button>
+
+    <script src="script.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const emailInput = document.getElementById('email');
+        const successMsg = document.getElementById('form-success');
+
+        if (!form) return;
+
+
+        emailInput.addEventListener('input', () => {
+            validateEmailField();
+        });
+
+        function validateEmailField() {
+            const email = emailInput.value.trim();
+            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            
+            if (email && !isValid) {
+                emailInput.closest('.form-group').classList.add('error');
+                return false;
+            } else {
+                emailInput.closest('.form-group').classList.remove('error');
+                return isValid;
+            }
+        }
+
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+
+            ['name', 'email', 'message'].forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const group = field.closest('.form-group');
+                const value = field.value.trim();
+                
+                if (!value || (fieldId === 'message' && value.length < 10)) {
+                    group.classList.add('error');
+                    isValid = false;
+                } else {
+                    group.classList.remove('error');
+                }
+            });
+
+            if (!validateEmailField()) {
+                isValid = false;
+            }
+
+
+            if (isValid) {
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '⏳ Отправка...';
+                
+
+                setTimeout(() => {
+
+                    successMsg.style.display = 'block';
+                    form.reset();
+                    
+
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '✉️ Отправить сообщение';
+                    
+
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 5000);
+                }, 1200);
+            }
+        });
+
+
+        form.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('input', () => {
+                input.closest('.form-group').classList.remove('error');
+            });
+        });
+    });
+    </script>
+</body>
+</html>

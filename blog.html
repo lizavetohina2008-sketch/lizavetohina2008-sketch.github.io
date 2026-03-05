@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог — VintageStyle</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .blog-list { max-width: 800px; margin: 0 auto; }
+        .blog-post { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .blog-post:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        .post-date { 
+            color: var(--accent); 
+            font-family: 'Cinzel', serif; 
+            font-size: 0.9rem; 
+            margin-bottom: 10px; 
+            display: block;
+        }
+        .blog-post h3 { 
+            margin: 10px 0 15px; 
+            font-size: 1.4rem; 
+            text-align: left; 
+            color: var(--text);
+        }
+        .blog-post p { 
+            text-align: left; 
+            margin-bottom: 20px; 
+            color: #555;
+            font-size: 1rem;
+        }
+        .read-more { 
+            color: var(--accent); 
+            text-decoration: none; 
+            font-weight: 600; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 5px;
+            transition: 0.2s;
+        }
+        .read-more:hover { gap: 10px; }
+        .section-title { 
+            text-align: center; 
+            margin: 40px 0 30px; 
+            font-size: 2rem;
+            color: var(--text);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">VintageStyle</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="blog.html" class="active">Блог</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="cart-trigger">🛒 <span id="cart-count">0</span></div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">История моды</h2>
+        
+        <div class="blog-list">
+            <article class="blog-post">
+                <span class="post-date">15 Марта 2026</span>
+                <h3>Как 50-е изменили мир</h3>
+                <p>История Кристиана Диора и стиля New Look. Послевоенная эпоха подарила миру новую эстетику женственности: пышные юбки, осиные талии и невероятное внимание к деталям...</p>
+                <a href="article.html" class="read-more">Читать далее →</a>
+            </article>
+
+            <article class="blog-post">
+                <span class="post-date">2 Апреля 2026</span>
+                <h3>Революция мини</h3>
+                <p>История о том, как Мэри Куант укоротила юбки и подарила свободу целому поколению. 60-е стали временем смелых экспериментов и яркого самовыражения...</p>
+                <a href="article-2.html" class="read-more">Читать далее →</a>
+            </article>
+        </div>
+    </main>
+
+    <div id="cart-sidebar">
+        <span class="close-cart">&times;</span>
+        <h2>Ваша корзина</h2>
+        <div id="cart-items-list" style="flex:1; margin:20px 0; overflow-y:auto;"></div>
+        <div style="border-top:1px solid #ddd; padding-top:20px;">
+            <h3>Итого: <span id="cart-total">0</span> ₽</h3><br>
+            <button class="btn" style="width:100%" onclick="openCheckout()">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="this.parentElement.parentElement.style.display='none'">&times;</span>
+            <h2>Оформление заказа</h2><br>
+            <form class="checkout-form" onsubmit="handleOrder(event)">
+                <input type="text" placeholder="Имя" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px;">
+                <input type="tel" placeholder="Телефон" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px;">
+                <input type="text" placeholder="Адрес доставки" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:4px;">
+                <select required style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ddd; border-radius:4px;">
+                    <option value="">Способ оплаты</option>
+                    <option>Картой онлайн</option>
+                    <option>При получении</option>
+                </select>
+                <button type="submit" class="btn" style="width:100%">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:30px; text-align:left;">
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">VintageStyle</h3>
+                <p style="opacity:0.85; line-height:1.7;">
+                    Мы находим сокровища прошлого и дарим им новую жизнь. 
+                    Каждая вещь уникальна и хранит дух своей эпохи.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">Навигация</h3>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="margin-bottom:8px;"><a href="index.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Главная</a></li>
+                    <li style="margin-bottom:8px;"><a href="catalog.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Каталог</a></li>
+                    <li style="margin-bottom:8px;"><a href="blog.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Блог</a></li>
+                    <li><a href="contacts.html" style="color:inherit; opacity:0.85; text-decoration:none; transition:0.2s;">→ Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 style="color:white; margin-bottom:15px;">Связь</h3>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="margin-bottom:10px;">
+                        <a href="https://t.me/GirlsRevival" target="_blank" style="color:#6eb4e6; text-decoration:none; display:flex; align-items:center; gap:8px;">
+                            ✈️ Наш Telegram
+                        </a>
+                    </li>
+                    <li style="opacity:0.85;">✉️ info@vintagestyle.ru</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" style="text-align:center; border-top:1px solid rgba(255,255,255,0.15); padding-top:25px; margin-top:30px; opacity:0.7; font-size:0.9rem;">
+            <p>© <span class="current-year"></span> VintageStyle. Ветохина Елизавета</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
